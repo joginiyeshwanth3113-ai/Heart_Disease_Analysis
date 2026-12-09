@@ -79,14 +79,34 @@ cramers_v <- sqrt(
 print(cramers_v)
 
 # 11. Save statistical results
-write.csv(
-  as.data.frame.matrix(disease_table),
-  "heart_disease_frequency_table.csv"
+# 11. Save statistical results
+
+frequency_table <- as.data.frame.matrix(disease_table)
+
+colnames(frequency_table) <- c("No Heart Disease (0)", "Heart Disease (1)")
+
+frequency_table <- cbind(
+  "Chest Pain Type" = rownames(frequency_table),
+  frequency_table
 )
-write.csv(
-  as.data.frame.matrix(disease_percent),
-  "heart_disease_percentage_table.csv"
+
+write.csv(frequency_table,
+          "heart_disease_frequency_table.csv",
+          row.names = FALSE)
+
+
+percentage_table <- as.data.frame.matrix(disease_percent)
+
+colnames(percentage_table) <- c("No Heart Disease (0)", "Heart Disease (1)")
+
+percentage_table <- cbind(
+  "Chest Pain Type" = rownames(percentage_table),
+  percentage_table
 )
+
+write.csv(percentage_table,
+          "heart_disease_percentage_table.csv",
+          row.names = FALSE)
 
 # Save percentage graph
 png("Heart_Disease_percentage_Plot.png",
