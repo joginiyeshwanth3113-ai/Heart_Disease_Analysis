@@ -1,4 +1,4 @@
-heart <- read.csv(file.choose())
+heart <- read.csv("heart disease.csv")
 # 1. check dataset
 dim(heart)
 names(heart)
@@ -8,7 +8,16 @@ str(heart)
 colSums(is.na(heart))
 
 # 3. Create frequency table
-heart$ChestPainType <- as.factor(heart$ChestPainType)
+heart$ChestPainType <- factor(
+  heart$ChestPainType,
+  levels = c("ASY", "ATA", "NAP", "TA"),
+  labels = c(
+    "Asymptomatic",
+    "Atypical Angina",
+    "Non-Anginal Pain",
+    "Typical Angina"
+  )
+)
 heart$HeartDisease <- as.factor(heart$HeartDisease)
  disease_table <- table(heart$ChestPainType, heart$HeartDisease)
 print(disease_table) 
@@ -21,6 +30,10 @@ print(round(disease_percent, 2))
 barplot(
   t(disease_percent),
   beside = FALSE,
+  names.arg = c("Asymptomatic",
+              "Atypical\nAngina",
+              "Non-Anginal\nPain",
+              "Typical\nAngina"),
   col = c("skyblue", "tomato"),
   ylim = c(0, 100), 
   main = "Heart Disease by Chest Pain Type",
@@ -34,6 +47,10 @@ barplot(
 barplot(
   t(disease_table),
   beside = TRUE,
+  names.arg = c("Asymptomatic",
+              "Atypical\nAngina",
+              "Non-Anginal\nPain",
+              "Typical\nAngina"),
   col = c("skyblue", "tomato"),
   main = "Patient Counts by Chest Pain Type",
   xlab = "Chest Pain Type",
