@@ -74,7 +74,7 @@ n <- sum(disease_table)
 cramers_v <- sqrt(
   as.numeric(chi_result$statistic) / 
   (n * min(nrow(disease_table) - 1,
-           ncol(disease_table - 1)))
+           ncol(disease_table) - 1))
 )
 print(cramers_v)
 
