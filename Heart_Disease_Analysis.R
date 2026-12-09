@@ -71,31 +71,83 @@ write.csv(
   "heart_disease_percentage_table.csv"
 )
 
+# Save percentage graph
 png("Heart_Disease_percentage_Plot.png",
-    width = 1200, height = 900)
+    width = 1800, height = 1350,
+    res = 300, pointsize = 12)
+
+par(mar = c(5, 5, 4, 2))
+
 barplot(
   t(disease_percent),
   beside = FALSE,
+ names.arg = c("Asymptomatic",
+              "Atypical\nAngina",
+              "Non-Anginal\nPain",
+              "Typical\nAngina"),
   col = c("skyblue", "tomato"),
-  ylim = c(0, 100), 
+  ylim = c(0, 125),
   main = "Heart Disease by Chest Pain Type",
   xlab = "Chest Pain Type",
   ylab = "Percentage of Patients",
-  legend.text = c("No Heart Disease", "Heart Disease"),
-  args.legend = list(x = "topright", cex = 0.7)
+  cex.names = 0.9,
+  cex.axis = 1.1,
+  cex.lab = 1.2,
+  cex.main = 1.2,
+  yaxt = "n"
 )
+
+axis(2, at = seq(0, 100, 20),
+     las = 1, cex.axis = 1.1)
+
+legend(
+  "top",
+  legend = c("No Heart Disease", "Heart Disease"),
+  fill = c("skyblue", "tomato"),
+  horiz = TRUE,
+  cex = 0.9,
+  bty = "n"
+)
+
 dev.off()
 
+# Save patient count graph
 png("Heart_Disease_Count_Plot.png",
-    width = 1200, height = 900)
+    width = 1800, height = 1350,
+    res = 300, pointsize = 12)
+
+par(mar = c(5, 5, 4, 2))
+
 barplot(
   t(disease_table),
   beside = TRUE,
+ names.arg = c("Asymptomatic",
+              "Atypical\nAngina",
+              "Non-Anginal\nPain",
+              "Typical\nAngina"),
   col = c("skyblue", "tomato"),
+  ylim = c(0, 500),
   main = "Patient Counts by Chest Pain Type",
   xlab = "Chest Pain Type",
   ylab = "Number of Patients",
-  legend.text = c("No Heart Disease", "Heart Disease"),
-  args.legend = list(x = "topright", cex = 0.7)
+  cex.names = 0.9,
+  cex.axis = 1.1,
+  cex.lab = 1.2,
+  cex.main = 1.2,
+  yaxt = "n",
+  legend.text = FALSE
 )
+
+axis(2, at = seq(0, 400, 100),
+     las = 1, cex.axis = 1.1)
+
+legend(
+  "top",
+  legend = c("No Heart Disease", "Heart Disease"),
+  fill = c("skyblue", "tomato"),
+  horiz = TRUE,
+  cex = 0.9,
+  bty = "n"
+)
+
 dev.off()
