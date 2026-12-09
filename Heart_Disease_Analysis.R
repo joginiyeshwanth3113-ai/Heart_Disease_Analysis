@@ -79,8 +79,6 @@ cramers_v <- sqrt(
 print(cramers_v)
 
 # 11. Save statistical results
-# 11. Save statistical results
-
 frequency_table <- as.data.frame.matrix(disease_table)
 
 colnames(frequency_table) <- c("No Heart Disease (0)", "Heart Disease (1)")
@@ -115,7 +113,7 @@ png("Heart_Disease_percentage_Plot.png",
 
 par(mar = c(5, 5, 4, 2))
 
-barplot(
+bp <-barplot(
   t(disease_percent),
   beside = FALSE,
  names.arg = c("Asymptomatic",
@@ -136,7 +134,24 @@ barplot(
 
 axis(2, at = seq(0, 100, 20),
      las = 1, cex.axis = 1.1)
+# Display percentage values inside bars
+text(
+  x = bp,
+  y = disease_percent[, 1] / 2,
+  labels = sprintf("%.2f%%", disease_percent[, 1]),
+  cex = 0.85,
+  font = 2,
+  col = "black"
+)
 
+text(
+  x = bp,
+  y = disease_percent[, 1] + disease_percent[, 2] / 2,
+  labels = sprintf("%.2f%%", disease_percent[, 2]),
+  cex = 0.85,
+  font = 2,
+  col = "black"
+)
 legend(
   "top",
   legend = c("No Heart Disease", "Heart Disease"),
@@ -155,7 +170,7 @@ png("Heart_Disease_Count_Plot.png",
 
 par(mar = c(5, 5, 4, 2))
 
-barplot(
+bp_count <-barplot(
   t(disease_table),
   beside = TRUE,
  names.arg = c("Asymptomatic",
@@ -177,6 +192,16 @@ barplot(
 
 axis(2, at = seq(0, 400, 100),
      las = 1, cex.axis = 1.1)
+     # Display patient counts above bars
+text(
+  x = bp_count,
+  y = t(disease_table),
+  labels = t(disease_table),
+  pos = 3,
+  cex = 0.85,
+  font = 2,
+  col = "black"
+)
 
 legend(
   "top",
@@ -185,6 +210,25 @@ legend(
   horiz = TRUE,
   cex = 0.9,
   bty = "n"
+)
+
+dev.off()
+# Save updated graphs into a single PDF
+graphics.off()
+
+library(png, lib.loc = "~/R/library")
+library(grid)
+
+pdf("Rplots.pdf", width = 8, height = 6)
+
+grid.newpage()
+grid.raster(
+  readPNG("Heart_Disease_percentage_Plot.png")
+)
+
+grid.newpage()
+grid.raster(
+  readPNG("Heart_Disease_Count_Plot.png")
 )
 
 dev.off()
