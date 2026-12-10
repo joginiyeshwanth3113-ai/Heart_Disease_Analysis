@@ -26,39 +26,6 @@ print(disease_table)
 disease_percent <- prop.table(disease_table, margin = 1) * 100
 print(round(disease_percent, 2))
 
-# 5. Graph 1: Heart disease proportions
-barplot(
-  t(disease_percent),
-  beside = FALSE,
-  names.arg = c("Asymptomatic",
-              "Atypical\nAngina",
-              "Non-Anginal\nPain",
-              "Typical\nAngina"),
-  col = c("skyblue", "tomato"),
-  ylim = c(0, 100), 
-  main = "Heart Disease by Chest Pain Type",
-  xlab = "Chest Pain Type",
-  ylab = "Percentage of Patients",
-  legend.text = c("No Heart Disease", "Heart Disease"),
-  args.legend = list(x = "topright", cex = 0.7)
-  )
-
-# 6. Graph 2: Number of patients
-barplot(
-  t(disease_table),
-  beside = TRUE,
-  names.arg = c("Asymptomatic",
-              "Atypical\nAngina",
-              "Non-Anginal\nPain",
-              "Typical\nAngina"),
-  col = c("skyblue", "tomato"),
-  main = "Patient Counts by Chest Pain Type",
-  xlab = "Chest Pain Type",
-  ylab = "Number of Patients",
-  legend.text = c("No Heart Disease", "Heart Disease"),
-  args.legend = list(x = "topright", cex = 0.7)
-)
-
 #c7. Chi-square statistical test
 chi_result <- chisq.test(disease_table)
 print(chi_result)

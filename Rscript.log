@@ -1,0 +1,60 @@
+[1] 918  12
+ [1] "Age"            "Sex"            "ChestPainType"  "RestingBP"     
+ [5] "Cholesterol"    "FastingBS"      "RestingECG"     "MaxHR"         
+ [9] "ExerciseAngina" "Oldpeak"        "ST_Slope"       "HeartDisease"  
+'data.frame':	918 obs. of  12 variables:
+ $ Age           : int  40 49 37 48 54 39 45 54 37 48 ...
+ $ Sex           : chr  "M" "F" "M" "F" ...
+ $ ChestPainType : chr  "ATA" "NAP" "ATA" "ASY" ...
+ $ RestingBP     : int  140 160 130 138 150 120 130 110 140 120 ...
+ $ Cholesterol   : int  289 180 283 214 195 339 237 208 207 284 ...
+ $ FastingBS     : int  0 0 0 0 0 0 0 0 0 0 ...
+ $ RestingECG    : chr  "Normal" "Normal" "ST" "Normal" ...
+ $ MaxHR         : int  172 156 98 108 122 170 170 142 130 120 ...
+ $ ExerciseAngina: chr  "N" "N" "N" "Y" ...
+ $ Oldpeak       : num  0 1 0 1.5 0 0 0 0 1.5 0 ...
+ $ ST_Slope      : chr  "Up" "Flat" "Up" "Flat" ...
+ $ HeartDisease  : int  0 1 0 1 0 0 0 0 1 0 ...
+           Age            Sex  ChestPainType      RestingBP    Cholesterol 
+             0              0              0              0              0 
+     FastingBS     RestingECG          MaxHR ExerciseAngina        Oldpeak 
+             0              0              0              0              0 
+      ST_Slope   HeartDisease 
+             0              0 
+                  
+                     0   1
+  Asymptomatic     104 392
+  Atypical Angina  149  24
+  Non-Anginal Pain 131  72
+  Typical Angina    26  20
+                  
+                       0     1
+  Asymptomatic     20.97 79.03
+  Atypical Angina  86.13 13.87
+  Non-Anginal Pain 64.53 35.47
+  Typical Angina   56.52 43.48
+
+	Pearson's Chi-squared test
+
+data:  disease_table
+X-squared = 268.07, df = 3, p-value < 2.2e-16
+
+                  
+                           0         1
+  Asymptomatic     221.52505 274.47495
+  Atypical Angina   77.26580  95.73420
+  Non-Anginal Pain  90.66449 112.33551
+  Typical Angina    20.54466  25.45534
+                  
+                        0      1
+  Asymptomatic     -15.66  15.66
+  Atypical Angina   12.18 -12.18
+  Non-Anginal Pain   6.45  -6.45
+  Typical Angina     1.66  -1.66
+[1] 0.5403816
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
